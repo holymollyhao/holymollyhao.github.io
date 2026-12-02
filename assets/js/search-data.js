@@ -54,7 +54,7 @@ ninja.data = [{
           title: 'Updated preprint: K-Fold, with code.',
           description: "",
           section: "News",},{id: "news-i-ll-be-presenting-triprorep-at-neurips-2026-in-sydney-stop-by-poster-s1811-on-tuesday-december-8-5-8-p-m-aedt-icc-sydney-halls-1-4",
-          title: 'I’ll be presenting TriProRep at NeurIPS 2026 in Sydney! Stop by poster S1811...',
+          title: 'I’ll be presenting TriProRep at NeurIPS 2026 in Sydney 🐨! Stop by poster...',
           description: "",
           section: "News",},{
         id: 'social-github',
