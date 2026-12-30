@@ -647,7 +647,7 @@
     var autoSpin = false;
     var animTimer = null;
 
-    var wrap = el("figure", { className: "tf-figure", "data-tf-widget": "multichain" });
+    var wrap = el("figure", { id: container.id || "tf-widget-multichain", className: "tf-figure", "data-tf-widget": "multichain" });
     var controls = el("div", { className: "tf-controls" });
     var prevBtn = el("button", { type: "button", className: "tf-btn" }, "← Previous");
     var selectEl = el("select", { className: "tf-select", "aria-label": "Select multi-chain assembly" });
