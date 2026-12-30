@@ -616,7 +616,7 @@
           "<td>" +
           esc(r.clause_err) +
           "</td>" +
-          '<td style="color:var(--tf-muted);font-size:0.81rem;">' +
+          '<td class="tf-diag-cell">' +
           esc(r.diag) +
           "</td>" +
           "</tr>";
