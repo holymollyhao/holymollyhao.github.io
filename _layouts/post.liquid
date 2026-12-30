@@ -44,7 +44,9 @@ layout: default
     {% if page.links %}
       <div class="tf-hero-links">
         {% for link in page.links %}
-          {% unless forloop.first %}<span class="tf-hero-sep">|</span>{% endunless %}
+          {% unless forloop.first -%}
+            <span class="tf-hero-sep">|</span>
+          {%- endunless %}
           <a href="{{ link.url }}" class="tf-link-pill" target="_blank" rel="noopener">
             {% if link.icon %}<i class="{{ link.icon }}"></i>{% endif %}
             <span>{{ link.label }}</span>

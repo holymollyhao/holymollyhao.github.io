@@ -16,11 +16,7 @@
   }
 
   function esc(s) {
-    return String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   function assetUrl(filename) {
@@ -52,7 +48,11 @@
     wrap.appendChild(topRow);
 
     var svgNS = "http://www.w3.org/2000/svg";
-    var W = 680, H = 176, L = 132, R = 660, maxA = 6.4;
+    var W = 680,
+      H = 176,
+      L = 132,
+      R = 660,
+      maxA = 6.4;
     var xOf = function (v) {
       return L + (Math.min(maxA, Math.max(0, v)) / maxA) * (R - L);
     };
@@ -189,18 +189,17 @@
     var imageFiles = ["audit_ccr5.webp", "audit_pamsba.webp", "audit_8a44.webp", "audit_f1.webp"];
     // Cleanest self-explanatory verbatim biological quotes from decision_summary.json (zero cryptic chain-ID soup)
     var cleanQuotes = {
-      ccr5:
-        "Class A activation typically moves cytoplasmic TM6 outward and Y7.53 inward toward TM3 and Y5.58. Conserved DRY, P5.50, W6.48/P6.50 and NPxxY landmarks suggest R105, Y193, W227/P229 and Y276; R209 at putative 6.30 is basic, so a canonical acidic ionic lock is unlikely.",
+      ccr5: "Class A activation typically moves cytoplasmic TM6 outward and Y7.53 inward toward TM3 and Y5.58. Conserved DRY, P5.50, W6.48/P6.50 and NPxxY landmarks suggest R105, Y193, W227/P229 and Y276; R209 at putative 6.30 is basic, so a canonical acidic ionic lock is unlikely.",
       pamsba:
         "The function and fold suggest MsbA. In an outward-occluded state the ATPase domains engage and the outward pathway seals while the cytoplasmic gate stays closed.",
-      abag:
-        "C resembles an antibody heavy chain and D a light chain. C97–112 is a candidate H3 loop. The segment between the conserved heavy variable domain cysteine and framework tryptophan commonly contributes to antigen recognition.",
+      abag: "C resembles an antibody heavy chain and D a light chain. C97–112 is a candidate H3 loop. The segment between the conserved heavy variable domain cysteine and framework tryptophan commonly contributes to antigen recognition.",
       f1atpase:
         "Beta GGAGVGKT binds phosphate, Thr176 can coordinate Mg, alpha Arg373 is the trans arginine finger and beta DELSDED couples to gamma. A roughly 40 degree hydrolysis substep can couple partial opening of the product site to partial closure of the ATP uptake site while a third beta stays closed.",
     };
     var cleanOutcomes = {
       ccr5: "TM6 cytosolic rim opens from 6.3 Å to 15.8 Å while TM7 Tyr276 repacks inward toward TM3.",
-      pamsba: "Eight symmetric gate clauses seal the outer periplasmic Leu309 gate from 22.8 Å (unsteered open) to 9.5 Å (3.66 Å RMSD to 9BD6; asking for outward-open instead emits an empty NO-OP).",
+      pamsba:
+        "Eight symmetric gate clauses seal the outer periplasmic Leu309 gate from 22.8 Å (unsteered open) to 9.5 Å (3.66 Å RMSD to 9BD6; asking for outward-open instead emits an empty NO-OP).",
       abag: "Pairs supplied antigen Phe47 & Ser120 with heavy-chain CDR-H3 (C97–112) via soft exists windows while clearing B32–39.",
       f1atpase: "Rotates central γ shaft +29.0° CCW (−3.5° → +25.6°; 3.72 Å best-of-5), arresting midway toward the full +45.0° dwell.",
     };
@@ -234,7 +233,12 @@
     );
 
     function renderDistoSVG(dg) {
-      var W = 310, H = 160, L = 26, R = 298, T = 18, B = 128;
+      var W = 310,
+        H = 160,
+        L = 26,
+        R = 298,
+        T = 18,
+        B = 128;
       var xOf = function (d) {
         return L + ((Math.min(23, Math.max(2, d)) - 2) / 21) * (R - L);
       };
@@ -260,22 +264,66 @@
         .map(function (t) {
           var tx = xOf(t).toFixed(1);
           return (
-            '<line x1="' + tx + '" x2="' + tx + '" y1="' + B + '" y2="' + (B + 4) + '" stroke="var(--tf-line)"/>' +
-            '<text x="' + tx + '" y="' + (B + 16) + '" text-anchor="middle" font-size="10" fill="var(--tf-muted)">' + t + " Å</text>"
+            '<line x1="' +
+            tx +
+            '" x2="' +
+            tx +
+            '" y1="' +
+            B +
+            '" y2="' +
+            (B + 4) +
+            '" stroke="var(--tf-line)"/>' +
+            '<text x="' +
+            tx +
+            '" y="' +
+            (B + 16) +
+            '" text-anchor="middle" font-size="10" fill="var(--tf-muted)">' +
+            t +
+            " Å</text>"
           );
         })
         .join("");
 
       return (
-        '<svg viewBox="0 0 ' + W + " " + H + '" class="tf-svg">' +
-        '<path d="' + prefPts.join(" ") + '" fill="var(--tf-accent-wash)"/>' +
-        '<path d="' + gaussCurve(dg.initial_mean_A, dg.initial_sigma_A) + '" fill="none" stroke="var(--tf-gray)" stroke-width="1.8" stroke-dasharray="4 3"/>' +
-        '<path d="' + gaussCurve(dg.steered_mean_A, dg.steered_sigma_A) + '" fill="none" stroke="var(--tf-accent-vivid)" stroke-width="2.2"/>' +
-        '<line x1="' + L + '" x2="' + R + '" y1="' + B + '" y2="' + B + '" stroke="var(--tf-line)"/>' +
+        '<svg viewBox="0 0 ' +
+        W +
+        " " +
+        H +
+        '" class="tf-svg">' +
+        '<path d="' +
+        prefPts.join(" ") +
+        '" fill="var(--tf-accent-wash)"/>' +
+        '<path d="' +
+        gaussCurve(dg.initial_mean_A, dg.initial_sigma_A) +
+        '" fill="none" stroke="var(--tf-gray)" stroke-width="1.8" stroke-dasharray="4 3"/>' +
+        '<path d="' +
+        gaussCurve(dg.steered_mean_A, dg.steered_sigma_A) +
+        '" fill="none" stroke="var(--tf-accent-vivid)" stroke-width="2.2"/>' +
+        '<line x1="' +
+        L +
+        '" x2="' +
+        R +
+        '" y1="' +
+        B +
+        '" y2="' +
+        B +
+        '" stroke="var(--tf-line)"/>' +
         ticks +
-        '<text x="' + L + '" y="11" font-size="9.8" fill="var(--tf-gray)">Initial DI₀ (' + dg.initial_mean_A + " Å)</text>" +
-        '<text x="' + R + '" y="11" text-anchor="end" font-size="9.8" fill="var(--tf-accent)">Steered (' + dg.steered_mean_A + " Å)</text>" +
-        '<text x="' + (L + R) / 2 + '" y="' + (H - 2) + '" text-anchor="middle" font-size="9.5" fill="var(--tf-muted)">Shaded: requested window w(b)</text>' +
+        '<text x="' +
+        L +
+        '" y="11" font-size="9.8" fill="var(--tf-gray)">Initial DI₀ (' +
+        dg.initial_mean_A +
+        " Å)</text>" +
+        '<text x="' +
+        R +
+        '" y="11" text-anchor="end" font-size="9.8" fill="var(--tf-accent)">Steered (' +
+        dg.steered_mean_A +
+        " Å)</text>" +
+        '<text x="' +
+        (L + R) / 2 +
+        '" y="' +
+        (H - 2) +
+        '" text-anchor="middle" font-size="9.5" fill="var(--tf-muted)">Shaded: requested window w(b)</text>' +
         "</svg>"
       );
     }
@@ -288,9 +336,7 @@
       counterEl.textContent = i + 1 + " / " + cases.length;
 
       var c = cases[i];
-      promptBlock.innerHTML =
-        '<div class="tf-eyebrow">Prompt</div>' +
-        '<p class="tf-prompt-text">“' + esc(c.prompt) + "”</p>";
+      promptBlock.innerHTML = '<div class="tf-eyebrow">Prompt</div>' + '<p class="tf-prompt-text">“' + esc(c.prompt) + "”</p>";
 
       imgEl.src = assetUrl(imageFiles[i]);
       imgEl.alt = c.tab + " structural overview and named motifs";
@@ -301,20 +347,34 @@
       lowerEl.innerHTML =
         "<div>" +
         '<div class="tf-eyebrow">Astra · decision_summary.json</div>' +
-        '<blockquote class="tf-audit-quote">' + esc(quoteText) + "</blockquote>" +
-        '<p class="tf-audit-outcome"><strong>Result:</strong> ' + esc(outcomeText) + "</p>" +
+        '<blockquote class="tf-audit-quote">' +
+        esc(quoteText) +
+        "</blockquote>" +
+        '<p class="tf-audit-outcome"><strong>Result:</strong> ' +
+        esc(outcomeText) +
+        "</p>" +
         "</div>" +
         "<div>" +
         '<div class="tf-eyebrow">Representative distogram clause</div>' +
-        '<div class="tf-disto-pair">' + esc(c.distogram.pair_label) + "</div>" +
-        '<div class="tf-disto-clause">' + esc(c.distogram.clause_tag) + "</div>" +
+        '<div class="tf-disto-pair">' +
+        esc(c.distogram.pair_label) +
+        "</div>" +
+        '<div class="tf-disto-clause">' +
+        esc(c.distogram.clause_tag) +
+        "</div>" +
         renderDistoSVG(c.distogram) +
         "</div>";
     }
 
-    prevBtn.addEventListener("click", function () { if (idx > 0) show(idx - 1); });
-    nextBtn.addEventListener("click", function () { if (idx < cases.length - 1) show(idx + 1); });
-    selectEl.addEventListener("change", function () { show(Number(selectEl.value)); });
+    prevBtn.addEventListener("click", function () {
+      if (idx > 0) show(idx - 1);
+    });
+    nextBtn.addEventListener("click", function () {
+      if (idx < cases.length - 1) show(idx + 1);
+    });
+    selectEl.addEventListener("change", function () {
+      show(Number(selectEl.value));
+    });
 
     show(0);
     container.replaceWith(wrap);
@@ -369,8 +429,12 @@
       wrap.querySelector("#tf-dial-target").textContent = f.prompt_A + " Å";
       wrap.querySelector("#tf-dial-obs").textContent = f.realized_A.toFixed(1) + " Å";
       wrap.querySelector("#tf-dial-meta").innerHTML =
-        "<div>Requested in prompt: <strong>" + f.prompt_A.toFixed(1) + " Å</strong></div>" +
-        "<div>Distogram expectation: <strong>" + (f.overflow ? "&gt;21.7 Å (overflow bin)" : f.distogram_A.toFixed(1) + " Å") + "</strong></div>";
+        "<div>Requested in prompt: <strong>" +
+        f.prompt_A.toFixed(1) +
+        " Å</strong></div>" +
+        "<div>Distogram expectation: <strong>" +
+        (f.overflow ? "&gt;21.7 Å (overflow bin)" : f.distogram_A.toFixed(1) + " Å") +
+        "</strong></div>";
       wrap.querySelector("#tf-dial-note").textContent = f.overflow
         ? "At 25 Å, optimization saturates Mol-1’s final distogram bin (>21.69 Å), while the decoded 3D structure plateaus near the natural active opening (~16–17 Å) with intact seven-helix geometry."
         : "Across 30 Class A GPCRs, realized 3.50–6.30 separation tracks the requested distance with mean within-receptor r = 0.935.";
@@ -519,20 +583,42 @@
         var wPct = Math.min(100, (r.pct / scaleMax) * 100).toFixed(1);
         var pfx = e.prefix ? '<span style="color:var(--tf-muted);margin-right:5px;">' + e.prefix + "</span>" : "";
         html +=
-          '<tr class="' + e.cls + '">' +
-          '<td style="text-align:left;">' + pfx + esc(r.label) + sub + "</td>" +
+          '<tr class="' +
+          e.cls +
+          '">' +
+          '<td style="text-align:left;">' +
+          pfx +
+          esc(r.label) +
+          sub +
+          "</td>" +
           '<td class="tf-bar-cell">' +
           '<div class="tf-inline-metric">' +
           '<span class="tf-mini-track">' +
-          '<span class="tf-mini-fill" style="display:block;width:' + wPct + "%;background:" + col + ';"></span>' +
-          '<span class="tf-mini-ref" style="left:' + refLeft + '%;" title="ConforNet (50.0%)"></span>' +
+          '<span class="tf-mini-fill" style="display:block;width:' +
+          wPct +
+          "%;background:" +
+          col +
+          ';"></span>' +
+          '<span class="tf-mini-ref" style="left:' +
+          refLeft +
+          '%;" title="ConforNet (50.0%)"></span>' +
           "</span>" +
-          '<span style="text-align:right;">' + esc(r.hits) + " (" + r.pct.toFixed(1) + "%)</span>" +
+          '<span style="text-align:right;">' +
+          esc(r.hits) +
+          " (" +
+          r.pct.toFixed(1) +
+          "%)</span>" +
           "</div>" +
           "</td>" +
-          "<td>" + esc(r.rmsd) + "</td>" +
-          "<td>" + esc(r.clause_err) + "</td>" +
-          '<td style="color:var(--tf-muted);font-size:0.81rem;">' + esc(r.diag) + "</td>" +
+          "<td>" +
+          esc(r.rmsd) +
+          "</td>" +
+          "<td>" +
+          esc(r.clause_err) +
+          "</td>" +
+          '<td style="color:var(--tf-muted);font-size:0.81rem;">' +
+          esc(r.diag) +
+          "</td>" +
           "</tr>";
       });
 
@@ -550,14 +636,14 @@
   function mountMultichain(container, multimers) {
     if (!container || !multimers || !multimers.length) return;
     var ANGLES = 12;
-    var MORPH_MAX = 11;       // 0 = Unsteered, 1..10 = 3D SE(3) morph, 11 = +TalkFold
+    var MORPH_MAX = 11; // 0 = Unsteered, 1..10 = 3D SE(3) morph, 11 = +TalkFold
     var idx = 0;
-    var activeState = "van";  // starts on Unsteered so clicking +TalkFold animates into Experimental overlay
-    var morphStep = 0;        // 0..11
-    var targetMorph = 0;      // 0 or 11
-    var angleIdx = 0;         // 0..11 (30 deg steps)
-    var showOverlay = true;   // Experimental target contour-glass overlay ON by default
-    var autoLoop = false;     // Optional continuous morph loop
+    var activeState = "van"; // starts on Unsteered so clicking +TalkFold animates into Experimental overlay
+    var morphStep = 0; // 0..11
+    var targetMorph = 0; // 0 or 11
+    var angleIdx = 0; // 0..11 (30 deg steps)
+    var showOverlay = true; // Experimental target contour-glass overlay ON by default
+    var autoLoop = false; // Optional continuous morph loop
     var autoSpin = false;
     var animTimer = null;
 
@@ -576,13 +662,25 @@
 
     var toolbar = el("div", { className: "tf-mm-toolbar" });
     var statesBar = el("div", { className: "tf-mm-states" });
-    var btnVan = el("button", { type: "button", className: "tf-state-tab", style: "color:var(--tf-charcoal);" }, '<span class="tf-dot" style="background:#383D45;"></span><span>Unsteered</span>');
+    var btnVan = el(
+      "button",
+      { type: "button", className: "tf-state-tab", style: "color:var(--tf-charcoal);" },
+      '<span class="tf-dot" style="background:#383D45;"></span><span>Unsteered</span>'
+    );
     var dirArrow = el("span", { className: "tf-mm-arrow", "aria-hidden": "true" }, "→");
-    var btnTf = el("button", { type: "button", className: "tf-state-tab", style: "color:var(--tf-accent);" }, '<span class="tf-dot" style="background:#F08022;"></span><span>+ TalkFold</span>');
+    var btnTf = el(
+      "button",
+      { type: "button", className: "tf-state-tab", style: "color:var(--tf-accent);" },
+      '<span class="tf-dot" style="background:#F08022;"></span><span>+ TalkFold</span>'
+    );
     statesBar.append(btnVan, dirArrow, btnTf);
 
     var modesBar = el("div", { className: "tf-mm-modes" });
-    var btnOvl = el("button", { type: "button", className: "tf-pill-toggle is-on", title: "Toggle Experimental target contour overlay" }, "⧉ Exp. Overlay");
+    var btnOvl = el(
+      "button",
+      { type: "button", className: "tf-pill-toggle is-on", title: "Toggle Experimental target contour overlay" },
+      "⧉ Exp. Overlay"
+    );
     var btnLoop = el("button", { type: "button", className: "tf-pill-toggle", title: "Continuously animate 3D transition back and forth" }, "⇄ Loop");
     var btnSpin = el("button", { type: "button", className: "tf-pill-toggle", title: "Continuously rotate 360° in 3D" }, "↻ Spin 3D");
     modesBar.append(btnOvl, btnLoop, btnSpin);
@@ -606,11 +704,11 @@
     wrap.append(controls, promptBlock, toolbar, stage, footer, capLine);
 
     function ttSrc(mKey, stKey, aIdx) {
-      return assetUrl("tt_" + mKey + "_" + stKey + "_" + ((aIdx % ANGLES + ANGLES) % ANGLES) + ".webp");
+      return assetUrl("tt_" + mKey + "_" + stKey + "_" + (((aIdx % ANGLES) + ANGLES) % ANGLES) + ".webp");
     }
 
     function ovlSrc(mKey, aIdx) {
-      return assetUrl("ovl_" + mKey + "_" + ((aIdx % ANGLES + ANGLES) % ANGLES) + ".webp");
+      return assetUrl("ovl_" + mKey + "_" + (((aIdx % ANGLES) + ANGLES) % ANGLES) + ".webp");
     }
 
     function morphSrc(mKey, step) {
@@ -654,7 +752,7 @@
       animTimer = setInterval(function () {
         if (angleIdx !== 0) {
           var diff = angleIdx <= ANGLES / 2 ? -1 : 1;
-          angleIdx = ((angleIdx + diff) % ANGLES + ANGLES) % ANGLES;
+          angleIdx = (((angleIdx + diff) % ANGLES) + ANGLES) % ANGLES;
           renderStage();
           return;
         }
@@ -679,8 +777,7 @@
       counterEl.textContent = idx + 1 + " / " + multimers.length;
 
       promptBlock.innerHTML =
-        '<div class="tf-eyebrow">Prompt (Unsteered → + TalkFold)</div>' +
-        '<p class="tf-prompt-text">“' + esc(m.prompt) + "”</p>";
+        '<div class="tf-eyebrow">Prompt (Unsteered → + TalkFold)</div>' + '<p class="tf-prompt-text">“' + esc(m.prompt) + "”</p>";
 
       btnVan.className = "tf-state-tab" + (activeState === "van" ? " is-active" : "");
       btnTf.className = "tf-state-tab" + (activeState === "tf" ? " is-active" : "");
@@ -707,18 +804,22 @@
       var cur = m.states[activeState];
       var col = activeState === "van" ? "var(--tf-charcoal)" : "var(--tf-accent)";
       readoutEl.innerHTML =
-        '<strong style="color:' + col + ';">' + esc(cur.label) + "</strong> &nbsp;·&nbsp; " +
-        '<span style="color:var(--tf-muted);">' + esc(cur.metric) + "</span>" +
-        (showOverlay
-          ? ' &nbsp;<span style="color:#0D9488;font-size:0.8rem;font-weight:500;">(teal contour: Experimental target)</span>'
-          : "");
+        '<strong style="color:' +
+        col +
+        ';">' +
+        esc(cur.label) +
+        "</strong> &nbsp;·&nbsp; " +
+        '<span style="color:var(--tf-muted);">' +
+        esc(cur.metric) +
+        "</span>" +
+        (showOverlay ? ' &nbsp;<span style="color:#0D9488;font-size:0.8rem;font-weight:500;">(teal contour: Experimental target)</span>' : "");
 
       legendEl.innerHTML = m.legend
         .map(function (lg) {
           return '<span class="tf-mm-swatch"><i style="background:' + lg.color + ';"></i>' + esc(lg.text) + "</span>";
         })
         .join("");
-      hintEl.textContent = "Click Unsteered → +TalkFold to animate · Drag to rotate (" + (angleIdx * 30) + "°)";
+      hintEl.textContent = "Click Unsteered → +TalkFold to animate · Drag to rotate (" + angleIdx * 30 + "°)";
       capLine.textContent = m.caption;
     }
 
@@ -765,9 +866,15 @@
       renderStage();
     }
 
-    prevBtn.addEventListener("click", function () { if (idx > 0) switchComplex(idx - 1); });
-    nextBtn.addEventListener("click", function () { if (idx < multimers.length - 1) switchComplex(idx + 1); });
-    selectEl.addEventListener("change", function () { switchComplex(Number(selectEl.value)); });
+    prevBtn.addEventListener("click", function () {
+      if (idx > 0) switchComplex(idx - 1);
+    });
+    nextBtn.addEventListener("click", function () {
+      if (idx < multimers.length - 1) switchComplex(idx + 1);
+    });
+    selectEl.addEventListener("change", function () {
+      switchComplex(Number(selectEl.value));
+    });
 
     // Smooth horizontal pointer drag to rotate 360°
     var dragging = false;
@@ -781,19 +888,23 @@
       autoLoop = false;
       stopAnimTimer();
       morphStep = activeState === "tf" ? MORPH_MAX : 0;
-      try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+      try {
+        stage.setPointerCapture(e.pointerId);
+      } catch (_) {}
     });
     stage.addEventListener("pointermove", function (e) {
       if (!dragging) return;
       var dx = e.clientX - startX;
       var step = Math.round(dx / 24);
-      var nextA = ((startAngle + step) % ANGLES + ANGLES) % ANGLES;
+      var nextA = (((startAngle + step) % ANGLES) + ANGLES) % ANGLES;
       if (nextA !== angleIdx) {
         angleIdx = nextA;
         renderStage();
       }
     });
-    function endDrag() { dragging = false; }
+    function endDrag() {
+      dragging = false;
+    }
     stage.addEventListener("pointerup", endDrag);
     stage.addEventListener("pointercancel", endDrag);
 
@@ -830,39 +941,116 @@
     );
     wrap.appendChild(head);
 
-    var W = 640, H = 205, L = 46, R = 618, T = 20, B = 166;
-    var xOf = function (c) { return L + (c / 100) * (R - L); };
-    var yOf = function (v) { return B - ((v - 74) / (93 - 74)) * (B - T); };
+    var W = 640,
+      H = 205,
+      L = 46,
+      R = 618,
+      T = 20,
+      B = 166;
+    var xOf = function (c) {
+      return L + (c / 100) * (R - L);
+    };
+    var yOf = function (v) {
+      return B - ((v - 74) / (93 - 74)) * (B - T);
+    };
 
-    var cPts = sweep.coverages.map(function (c, i) { return (i ? "L" : "M") + xOf(c).toFixed(1) + "," + yOf(sweep.constraint[i]).toFixed(1); }).join(" ");
-    var oPts = sweep.coverages.map(function (c, i) { return (i ? "L" : "M") + xOf(c).toFixed(1) + "," + yOf(sweep.talkfold[i]).toFixed(1); }).join(" ");
+    var cPts = sweep.coverages
+      .map(function (c, i) {
+        return (i ? "L" : "M") + xOf(c).toFixed(1) + "," + yOf(sweep.constraint[i]).toFixed(1);
+      })
+      .join(" ");
+    var oPts = sweep.coverages
+      .map(function (c, i) {
+        return (i ? "L" : "M") + xOf(c).toFixed(1) + "," + yOf(sweep.talkfold[i]).toFixed(1);
+      })
+      .join(" ");
 
-    var yTicks = [75, 80, 85, 90].map(function (yv) {
-      var yy = yOf(yv).toFixed(1);
-      return (
-        '<line x1="' + L + '" x2="' + R + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--tf-faint)"/>' +
-        '<text x="' + (L - 7) + '" y="' + (Number(yy) + 3.5) + '" text-anchor="end" font-size="10.5" fill="var(--tf-muted)">' + yv + "%</text>"
-      );
-    }).join("");
+    var yTicks = [75, 80, 85, 90]
+      .map(function (yv) {
+        var yy = yOf(yv).toFixed(1);
+        return (
+          '<line x1="' +
+          L +
+          '" x2="' +
+          R +
+          '" y1="' +
+          yy +
+          '" y2="' +
+          yy +
+          '" stroke="var(--tf-faint)"/>' +
+          '<text x="' +
+          (L - 7) +
+          '" y="' +
+          (Number(yy) + 3.5) +
+          '" text-anchor="end" font-size="10.5" fill="var(--tf-muted)">' +
+          yv +
+          "%</text>"
+        );
+      })
+      .join("");
 
-    var xTicks = sweep.coverages.map(function (c) {
-      var xx = xOf(c).toFixed(1);
-      return (
-        '<line x1="' + xx + '" x2="' + xx + '" y1="' + B + '" y2="' + (B + 4) + '" stroke="var(--tf-line)"/>' +
-        '<text x="' + xx + '" y="' + (B + 17) + '" text-anchor="middle" font-size="10.8" fill="var(--tf-muted)">' + c + "%</text>"
-      );
-    }).join("");
+    var xTicks = sweep.coverages
+      .map(function (c) {
+        var xx = xOf(c).toFixed(1);
+        return (
+          '<line x1="' +
+          xx +
+          '" x2="' +
+          xx +
+          '" y1="' +
+          B +
+          '" y2="' +
+          (B + 4) +
+          '" stroke="var(--tf-line)"/>' +
+          '<text x="' +
+          xx +
+          '" y="' +
+          (B + 17) +
+          '" text-anchor="middle" font-size="10.8" fill="var(--tf-muted)">' +
+          c +
+          "%</text>"
+        );
+      })
+      .join("");
 
     var svgHtml =
-      '<svg viewBox="0 0 ' + W + " " + H + '" class="tf-svg">' +
+      '<svg viewBox="0 0 ' +
+      W +
+      " " +
+      H +
+      '" class="tf-svg">' +
       yTicks +
-      '<line x1="' + L + '" x2="' + R + '" y1="' + B + '" y2="' + B + '" stroke="var(--tf-line)"/>' +
+      '<line x1="' +
+      L +
+      '" x2="' +
+      R +
+      '" y1="' +
+      B +
+      '" y2="' +
+      B +
+      '" stroke="var(--tf-line)"/>' +
       xTicks +
-      '<text x="' + ((L + R) / 2) + '" y="' + (H - 3) + '" text-anchor="middle" font-size="10.5" fill="var(--tf-muted)">Supplied antigen epitope residues (%)</text>' +
-      '<path d="' + cPts + '" fill="none" stroke="var(--tf-gray)" stroke-width="2" stroke-dasharray="5 3"/>' +
-      '<path d="' + oPts + '" fill="none" stroke="var(--tf-accent-vivid)" stroke-width="2.3"/>' +
-      '<text x="' + (xOf(100) - 6) + '" y="' + (yOf(sweep.constraint[4]) - 8) + '" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--tf-gray)">Native +Constraint</text>' +
-      '<text x="' + (xOf(100) - 6) + '" y="' + (yOf(sweep.talkfold[4]) + 15) + '" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--tf-accent)">+ TalkFold</text>' +
+      '<text x="' +
+      (L + R) / 2 +
+      '" y="' +
+      (H - 3) +
+      '" text-anchor="middle" font-size="10.5" fill="var(--tf-muted)">Supplied antigen epitope residues (%)</text>' +
+      '<path d="' +
+      cPts +
+      '" fill="none" stroke="var(--tf-gray)" stroke-width="2" stroke-dasharray="5 3"/>' +
+      '<path d="' +
+      oPts +
+      '" fill="none" stroke="var(--tf-accent-vivid)" stroke-width="2.3"/>' +
+      '<text x="' +
+      (xOf(100) - 6) +
+      '" y="' +
+      (yOf(sweep.constraint[4]) - 8) +
+      '" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--tf-gray)">Native +Constraint</text>' +
+      '<text x="' +
+      (xOf(100) - 6) +
+      '" y="' +
+      (yOf(sweep.talkfold[4]) + 15) +
+      '" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--tf-accent)">+ TalkFold</text>' +
       '<g id="tf-abag-dots"></g>' +
       "</svg>";
 
@@ -884,7 +1072,8 @@
         dot.setAttribute("fill", pt.col);
         dot.style.cursor = "pointer";
         var show = function () {
-          readout.textContent = c + "% coverage · TalkFold " + sweep.talkfold[i].toFixed(1) + "% vs. +Constraint " + sweep.constraint[i].toFixed(1) + "%";
+          readout.textContent =
+            c + "% coverage · TalkFold " + sweep.talkfold[i].toFixed(1) + "% vs. +Constraint " + sweep.constraint[i].toFixed(1) + "%";
         };
         dot.addEventListener("mouseenter", show);
         dot.addEventListener("click", show);
@@ -893,16 +1082,15 @@
     });
 
     wrap.appendChild(
-      el(
-        "figcaption",
-        { className: "tf-fig-caption" },
-        "Top-1 full-site contact recovery (≤ 4.5 Å) across 25 samples per target on Mol-1."
-      )
+      el("figcaption", { className: "tf-fig-caption" }, "Top-1 full-site contact recovery (≤ 4.5 Å) across 25 samples per target on Mol-1.")
     );
     container.replaceWith(wrap);
   }
 
   function initTocScrollSpy() {
+    // On the live Jekyll site, common.js runs Toc.init($("#toc-sidebar")) and Bootstrap scrollspy.
+    // Only build the TOC manually in standalone offline preview builds (TALKFOLD_INLINE_IMAGES).
+    if (!window.TALKFOLD_INLINE_IMAGES) return;
     var toc = document.getElementById("toc-sidebar");
     if (!toc) return;
     if (!toc.querySelector("a.nav-link")) {
@@ -941,7 +1129,9 @@
         var id = a.getAttribute("href").slice(1);
         return { link: a, el: document.getElementById(id) };
       })
-      .filter(function (x) { return !!x.el; });
+      .filter(function (x) {
+        return !!x.el;
+      });
     if (!targets.length) return;
 
     function onScroll() {
@@ -952,7 +1142,9 @@
           active = targets[i];
         }
       }
-      links.forEach(function (a) { a.classList.remove("active"); });
+      links.forEach(function (a) {
+        a.classList.remove("active");
+      });
       if (active) active.link.classList.add("active");
     }
     window.addEventListener("scroll", onScroll, { passive: true });

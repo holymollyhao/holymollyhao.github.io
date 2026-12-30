@@ -179,7 +179,7 @@
     {% assign entrytype_text = entrytype | strip_html | strip %}
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
     {% assign periodical_text = periodical | strip_html | strip %}
-    {% if periodical_text != "" and entrytype_text != "" %}
+    {% if periodical_text != '' and entrytype_text != '' %}
       <div class="periodical">
         {{ periodical | strip }}
       </div>
@@ -210,36 +210,52 @@
         </a>
       {% endif %}
       {% if entry.abstract %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
         <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
       {% endif %}
       {% if entry.doi %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
         <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button">DOI</a>
       {% endif %}
       {% if entry.arxiv %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
         <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
       {% endif %}
       {% if entry.bibtex_show %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
         <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
       {% endif %}
       {% if entry.html %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
         {% if entry.html contains '://' %}
-          <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"><i class="fa-solid fa-file-pdf" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Paper</a>
+          <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"
+            ><i class="fa-solid fa-file-pdf" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Paper</a
+          >
         {% else %}
-          <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"><i class="fa-solid fa-file-pdf" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Paper</a>
+          <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"
+            ><i class="fa-solid fa-file-pdf" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Paper</a
+          >
         {% endif %}
       {% endif %}
       {% if entry.pdf %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
         {% if entry.pdf contains '://' %}
           <a href="{{ entry.pdf }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
@@ -248,7 +264,9 @@
         {% endif %}
       {% endif %}
       {% if entry.supp %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
         {% if entry.supp contains '://' %}
           <a href="{{ entry.supp }}" class="btn btn-sm z-depth-0" role="button">Supp</a>
@@ -257,30 +275,46 @@
         {% endif %}
       {% endif %}
       {% if entry.video and site.enable_video_embedding %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
         <a class="abstract btn btn-sm z-depth-0" role="button">Video</a>
       {% elsif entry.video %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
         <a href="{{ entry.video }}" class="btn btn-sm z-depth-0" role="button">Video</a>
       {% endif %}
       {% if entry.blog %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
         {% if entry.blog contains '://' %}
-          <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"><i class="fa-solid fa-pen-nib" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Blog</a>
+          <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"
+            ><i class="fa-solid fa-pen-nib" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Blog</a
+          >
         {% else %}
-          <a href="{{ entry.blog | relative_url }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"><i class="fa-solid fa-pen-nib" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Blog</a>
+          <a href="{{ entry.blog | relative_url }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"
+            ><i class="fa-solid fa-pen-nib" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Blog</a
+          >
         {% endif %}
       {% endif %}
       {% if entry.code %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
-        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"><i class="fa-brands fa-github" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Code</a>
+        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"
+          ><i class="fa-brands fa-github" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Code</a
+        >
       {% endif %}
       {% if entry.poster %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
         {% if entry.poster contains '://' %}
           <a href="{{ entry.poster }}" class="btn btn-sm z-depth-0" role="button">Poster</a>
@@ -289,7 +323,9 @@
         {% endif %}
       {% endif %}
       {% if entry.slides %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
         {% if entry.slides contains '://' %}
           <a href="{{ entry.slides }}" class="btn btn-sm z-depth-0" role="button">Slides</a>
@@ -298,14 +334,22 @@
         {% endif %}
       {% endif %}
       {% if entry.website %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
-        <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"><i class="fa-solid fa-globe" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Project Page</a>
+        <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"
+          ><i class="fa-solid fa-globe" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Project Page</a
+        >
       {% endif %}
       {% if entry.huggingface %}
-        {% if has_link %}<span class="link-separator">|</span>{% endif %}
+        {% if has_link -%}
+          <span class="link-separator">|</span>
+        {%- endif %}
         {% assign has_link = true %}
-        <a href="{{ entry.huggingface }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"><span style="margin-right: 0.3rem; vertical-align: middle;">🤗</span>Hugging Face</a>
+        <a href="{{ entry.huggingface }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"
+          ><span style="margin-right: 0.3rem; vertical-align: middle;">🤗</span>Hugging Face</a
+        >
       {% endif %}
     </div>
     {% if site.enable_publication_badges %}

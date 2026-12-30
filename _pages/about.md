@@ -23,6 +23,7 @@ latest_posts:
   scrollable: false
   limit: 3
 ---
+
 I’m Taewon Kim, a Ph.D. candidate at KAIST AI advised by
 [Prof. Sungsoo Ahn](https://sites.google.com/view/sungsooahn0215/home). My
 research sits at the intersection of AI and the natural sciences, where I aim

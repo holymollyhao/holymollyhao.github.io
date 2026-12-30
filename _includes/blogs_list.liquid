@@ -41,14 +41,13 @@
         {% endif %}
 
         <div class="blogs-item-links">
-          <a href="{{ post.url | relative_url }}" class="blogs-action-primary">
-            <i class="fa-solid fa-book-open"></i>Read Post
-          </a>
+          <a href="{{ post.url | relative_url }}" class="blogs-action-primary"> <i class="fa-solid fa-book-open"></i>Read Post </a>
           {% if post.links %}
             {% for link in post.links %}
               <span class="link-separator">|</span>
               <a href="{{ link.url }}" class="blogs-action-link" target="_blank" rel="noopener">
-                {% if link.icon %}<i class="{{ link.icon }}"></i>{% endif %}{{ link.label }}
+                {% if link.icon %}<i class="{{ link.icon }}"></i>{% endif -%}
+                {{- link.label }}
               </a>
             {% endfor %}
           {% endif %}

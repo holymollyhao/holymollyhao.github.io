@@ -59,32 +59,32 @@ layout: default
     {% endif %}
 
     <div class="lower-half">
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <div id="publications" class="publications-section">
-        <div class="publications-header">
-          <h2>Publications</h2>
-          <div class="publications-toggle">
-            <label class="toggle-label">
-              <input type="checkbox" id="publications-toggle-switch">
-              <span class="toggle-slider"></span>
-              <span class="toggle-text">
-                <span class="toggle-selected">Selected</span>
-                <span class="toggle-all">All</span>
-              </span>
-            </label>
+      <!-- Selected papers -->
+      {% if page.selected_papers %}
+        <div id="publications" class="publications-section">
+          <div class="publications-header">
+            <h2>Publications</h2>
+            <div class="publications-toggle">
+              <label class="toggle-label">
+                <input type="checkbox" id="publications-toggle-switch">
+                <span class="toggle-slider"></span>
+                <span class="toggle-text">
+                  <span class="toggle-selected">Selected</span>
+                  <span class="toggle-all">All</span>
+                </span>
+              </label>
+            </div>
+          </div>
+          <div id="selected-publications">
+            {% include selected_papers.liquid %}
+          </div>
+          <div id="all-publications" style="display: none;">
+            <div class="publications">
+              {% bibliography --group_by none %}
+            </div>
           </div>
         </div>
-        <div id="selected-publications">
-          {% include selected_papers.liquid %}
-        </div>
-        <div id="all-publications" style="display: none;">
-          <div class="publications">
-            {% bibliography --group_by none %}
-          </div>
-        </div>
-      </div>
-    {% endif %}
+      {% endif %}
     </div>
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}

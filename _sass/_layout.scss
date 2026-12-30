@@ -205,7 +205,7 @@ body.sticky-bottom-footer {
     }
 
     .toggle-slider::before {
-      content: '';
+      content: "";
       position: absolute;
       width: 18px;
       height: 18px;
@@ -240,7 +240,8 @@ body.sticky-bottom-footer {
     }
 
     tr {
-      td, th {
+      td,
+      th {
         padding-top: 0.15rem;
         padding-bottom: 0.15rem;
       }
@@ -320,7 +321,10 @@ body.sticky-bottom-footer {
   font-size: 0.86rem;
   font-weight: 500;
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover {
     color: var(--global-text-color);

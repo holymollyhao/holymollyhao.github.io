@@ -22,7 +22,7 @@
   /* Unified TalkFold Orange + Light-Red ConforNet + Cool-Slate Unsteered + Teal Experimental */
   --tf-accent: #e67e22;
   --tf-accent-vivid: #e67e22;
-  --tf-accent-wash: rgba(230, 126, 34, 0.10);
+  --tf-accent-wash: rgba(230, 126, 34, 0.1);
   --tf-confornet: #46b574;
   --tf-confornet-wash: rgba(70, 181, 116, 0.12);
   --tf-prior: #46b574;
@@ -833,6 +833,33 @@ html[data-theme="dark"] .tf-render-surface {
 /* =========================================================================
  * Right-Hand TOC ("On this page") — Crisp Vertical Rail, Zero Padding Jitter
  * ========================================================================= */
+@media (min-width: 576px) {
+  .container[role="main"] > .row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .container[role="main"] > .row > .col-sm-9 {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+
+  .container[role="main"] > .row > .col-sm-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+
+  #toc-sidebar.sticky-top {
+    position: sticky;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #toc-sidebar {
+    display: none !important;
+  }
+}
+
 #toc-sidebar[data-toggle="toc"] {
   top: 5.5rem;
   padding-top: 0.25rem;
