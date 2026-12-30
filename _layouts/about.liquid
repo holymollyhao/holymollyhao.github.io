@@ -45,10 +45,17 @@ layout: default
       {% include news.liquid limit=true %}
     {% endif %}
 
-    <!-- Latest posts -->
+    <!-- Blogs -->
     {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>latest posts</h2>
-      {% include latest_posts.liquid %}
+      <div id="blogs" class="blogs-home-wrap">
+        <div class="blogs-home-section">
+          <div class="blogs-header">
+            <h2>Blogs</h2>
+            <a class="blogs-view-all" href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
+          </div>
+          {% include blogs_list.liquid limit=page.latest_posts.limit show_tags=false %}
+        </div>
+      </div>
     {% endif %}
 
     <div class="lower-half">

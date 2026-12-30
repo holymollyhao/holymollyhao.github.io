@@ -268,7 +268,11 @@
       {% if entry.blog %}
         {% if has_link %}<span class="link-separator">|</span>{% endif %}
         {% assign has_link = true %}
-        <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button">Blog</a>
+        {% if entry.blog contains '://' %}
+          <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"><i class="fa-solid fa-pen-nib" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Blog</a>
+        {% else %}
+          <a href="{{ entry.blog | relative_url }}" class="btn btn-sm z-depth-0" role="button" style="text-transform: none; font-size: inherit;"><i class="fa-solid fa-pen-nib" style="font-size: 0.95rem; margin-right: 0.3rem; vertical-align: middle;"></i>Blog</a>
+        {% endif %}
       {% endif %}
       {% if entry.code %}
         {% if has_link %}<span class="link-separator">|</span>{% endif %}

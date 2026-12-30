@@ -1,0 +1,972 @@
+/* TalkFold Minimalist Editorial Figures & Interactive Controls (Zero Card Borders) */
+@font-face {
+  font-family: "FlamaSymbolFallback";
+  src: local("Helvetica Neue"), local("Arial"), local("-apple-system"), local("DejaVu Sans"), sans-serif;
+  unicode-range: U+0370-03FF, U+2190-21FF, U+2200-22FF;
+}
+
+.post,
+.tf-figure {
+  font-family: "FlamaSymbolFallback", "Flama", "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  --tf-ink: var(--global-text-color, #111111);
+  --tf-muted: #707075;
+  --tf-faint: rgba(0, 0, 0, 0.06);
+  --tf-line: var(--global-divider-color, rgba(0, 0, 0, 0.12));
+  --tf-input-border: #d0d0d5;
+  --tf-input-bg: var(--global-card-bg-color, #ffffff);
+  --tf-theme: var(--global-theme-color, #e67e22);
+  --tf-theme-wash: rgba(230, 126, 34, 0.09);
+  /* Unified TalkFold Orange + Light-Red ConforNet + Cool-Slate Unsteered + Teal Experimental */
+  --tf-accent: #e67e22;
+  --tf-accent-vivid: #e67e22;
+  --tf-accent-wash: rgba(230, 126, 34, 0.10);
+  --tf-confornet: #46b574;
+  --tf-confornet-wash: rgba(70, 181, 116, 0.12);
+  --tf-prior: #46b574;
+  --tf-prior-wash: rgba(70, 181, 116, 0.12);
+  --tf-slate: #75879b;
+  --tf-charcoal: #383d45;
+  --tf-gray: #88888e;
+  --tf-green: #0d9488;
+}
+
+html[data-theme="dark"] {
+  --tf-ink: var(--global-text-color, #e8e8e8);
+  --tf-muted: #a0a0a6;
+  --tf-faint: rgba(255, 255, 255, 0.08);
+  --tf-line: var(--global-divider-color, #424246);
+  --tf-input-border: #48484e;
+  --tf-input-bg: #252528;
+  --tf-theme: var(--global-theme-color, #e67e22);
+  --tf-theme-wash: rgba(230, 126, 34, 0.15);
+  --tf-accent: #f08a30;
+  --tf-accent-vivid: #f08a30;
+  --tf-accent-wash: rgba(240, 138, 48, 0.16);
+  --tf-confornet: #46b574;
+  --tf-confornet-wash: rgba(70, 181, 116, 0.16);
+  --tf-prior: #46b574;
+  --tf-prior-wash: rgba(70, 181, 116, 0.16);
+  --tf-slate: #94a3b8;
+  --tf-charcoal: #c2c7d0;
+  --tf-gray: #9e9ea6;
+  --tf-green: #2dd4bf;
+}
+
+.container[role="main"] {
+  max-width: 1000px;
+}
+
+.post .post-title {
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.18;
+  margin-bottom: 0.45rem;
+}
+
+.tf-post-deck {
+  font-size: 1.1rem;
+  line-height: 1.56;
+  color: var(--tf-muted);
+  margin: 0.35rem 0 0.85rem;
+}
+
+.tf-tag-chip {
+  color: var(--tf-muted);
+  font-size: 0.87rem;
+}
+
+.tf-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0.75rem 0 0.3rem;
+}
+
+.tf-hero-sep {
+  color: var(--tf-muted);
+  opacity: 0.55;
+  font-size: 0.88rem;
+  user-select: none;
+}
+
+.tf-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--tf-ink) !important;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+.tf-link-pill:hover {
+  color: var(--tf-theme) !important;
+  text-decoration: none !important;
+}
+
+.post code {
+  background-color: var(--tf-faint) !important;
+  color: var(--tf-ink) !important;
+  padding: 0.13em 0.38em;
+  border-radius: 4px;
+  font-size: 0.87em;
+}
+
+.post-content {
+  font-size: 1.04rem;
+  line-height: 1.72;
+}
+
+.post-content h2 {
+  margin-top: 2.6rem;
+  margin-bottom: 0.85rem;
+  font-weight: 700;
+  font-size: 1.52rem;
+  letter-spacing: -0.016em;
+}
+
+.post-content h3 {
+  margin-top: 1.9rem;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+
+.post-content blockquote {
+  margin: 1.2rem 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 3px solid var(--tf-theme);
+  background: transparent;
+  font-size: 1.06rem;
+  color: var(--tf-ink);
+}
+
+.post-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Minimal collapsible details (haewonc prompt-toggle style: top/bottom hairlines only, no box) */
+.post-content details {
+  margin: 1.35rem 0;
+  padding: 0.65rem 0;
+  border: 0;
+  border-top: 1px solid var(--tf-line);
+  border-bottom: 1px solid var(--tf-line);
+  background: transparent;
+}
+
+.post-content details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: var(--tf-ink);
+  user-select: none;
+}
+
+.post-content details summary:hover {
+  color: var(--tf-theme);
+}
+
+.post-content details[open] summary {
+  margin-bottom: 0.55rem;
+}
+
+.post-content details p,
+.post-content details li {
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--tf-muted);
+}
+
+/* Clean open tables */
+.post-content table {
+  width: 100%;
+  margin: 1.25rem 0 1.6rem;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-content th,
+.post-content td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--tf-faint);
+  text-align: right;
+}
+
+.post-content th:first-child,
+.post-content td:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+
+.post-content thead th {
+  border-bottom: 1px solid var(--tf-line);
+  color: var(--tf-muted);
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+
+/* =========================================================================
+ * Borderless Interactive Figures (Zero outer box, zero nested cards)
+ * ========================================================================= */
+.tf-figure {
+  margin: 2.1rem 0 2.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tf-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.tf-fig-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--tf-ink);
+  margin: 0 0 0.55rem;
+}
+
+.tf-fig-caption {
+  margin: 0.65rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--tf-muted);
+}
+
+/* Minimal carousel controls (matches haewonc structure-carousels.css) */
+.tf-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.tf-btn,
+.tf-select {
+  font: 0.9rem/1.35 inherit;
+  min-height: 36px;
+  padding: 6px 11px;
+  background: var(--tf-input-bg);
+  color: var(--tf-ink);
+  border: 1px solid var(--tf-input-border);
+  border-radius: 4px;
+}
+
+.tf-btn {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tf-btn:hover:not(:disabled) {
+  border-color: var(--tf-accent);
+  color: var(--tf-accent);
+}
+
+.tf-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.tf-select {
+  flex: 1;
+  min-width: 190px;
+  max-width: 440px;
+}
+
+.tf-counter {
+  font-size: 0.88rem;
+  color: var(--tf-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tf-render-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent;
+}
+
+html[data-theme="dark"] .tf-render-surface {
+  background: rgba(255, 255, 255, 0.93);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+/* Standalone breathable prompt block (never concatenated with metrics!) */
+.tf-prompt-block {
+  margin: 0.25rem 0 1.15rem;
+  padding: 0;
+}
+
+.tf-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--tf-muted);
+  margin-bottom: 0.24rem;
+}
+
+.tf-prompt-text {
+  font-size: 1.03rem;
+  line-height: 1.52;
+  color: var(--tf-ink);
+  font-style: italic;
+  margin: 0;
+}
+
+/* Widget #1: Spacious two-column verbatim quote + distogram (zero boxes, zero bullet clutter) */
+.tf-audit-lower {
+  display: grid;
+  grid-template-columns: 1.32fr 0.88fr;
+  gap: 32px;
+  align-items: start;
+  margin-top: 1.2rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--tf-faint);
+}
+
+@media (max-width: 720px) {
+  .tf-audit-lower {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+.tf-audit-quote {
+  margin: 0.35rem 0 0.7rem !important;
+  padding: 0.05rem 0 0.05rem 14px !important;
+  border-left: 2.5px solid var(--tf-theme) !important;
+  background: transparent !important;
+  font-size: 0.94rem !important;
+  line-height: 1.62 !important;
+  color: var(--tf-ink) !important;
+}
+
+.tf-audit-outcome {
+  font-size: 0.86rem;
+  line-height: 1.52;
+  color: var(--tf-muted);
+  margin: 0;
+}
+
+.tf-audit-outcome strong {
+  color: var(--tf-ink);
+  font-weight: 600;
+}
+
+.tf-disto-pair {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--tf-ink);
+  margin-bottom: 0.18rem;
+}
+
+.tf-disto-clause {
+  font-size: 0.76rem;
+  color: var(--tf-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  margin-bottom: 0.4rem;
+}
+
+/* Widget #2: Continuous CCR5 Ribbon Slider (zero boxes) */
+.tf-ccr5-layout {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  gap: 24px;
+  align-items: center;
+  margin: 0.6rem 0 0.4rem;
+}
+
+@media (max-width: 600px) {
+  .tf-ccr5-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.tf-ccr5-img {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin: 0 auto !important;
+  border: 0 !important;
+}
+
+.tf-ccr5-big {
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--tf-ink);
+  font-variant-numeric: tabular-nums;
+  margin: 0.15rem 0 0.45rem;
+}
+
+.tf-ccr5-sub {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--tf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tf-slider {
+  width: 100%;
+  margin: 0.6rem 0 0.2rem;
+  accent-color: var(--tf-theme);
+  cursor: ew-resize;
+}
+
+.tf-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--tf-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tf-ticks span {
+  cursor: pointer;
+  padding: 2px 3px;
+}
+
+.tf-ticks span.is-active {
+  color: var(--tf-theme);
+  font-weight: 700;
+}
+
+/* =========================================================================
+ * Unified Expandable GPCR Table (Zero Card Boxes, Checkbox Axis Toggles)
+ * ========================================================================= */
+.tf-toggle-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-bottom: 0.75rem;
+  font-size: 0.86rem;
+  color: var(--tf-muted);
+}
+
+.tf-toggle-lead {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tf-muted);
+}
+
+.tf-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--tf-ink);
+  font-size: 0.86rem;
+  font-weight: 500;
+  user-select: none;
+  margin: 0;
+}
+
+.tf-check-label input[type="checkbox"] {
+  accent-color: var(--tf-theme);
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.tf-check-label:hover {
+  color: var(--tf-theme);
+}
+
+.tf-link-action {
+  margin-left: auto;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: 500 0.8rem/1.3 inherit;
+  color: var(--tf-theme);
+  cursor: pointer;
+}
+
+.tf-link-action:hover {
+  text-decoration: underline;
+}
+
+.tf-gpcr-table-wrap {
+  overflow-x: auto;
+}
+
+.tf-gpcr-table {
+  width: 100%;
+  margin: 0 !important;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tf-gpcr-table th,
+.tf-gpcr-table td {
+  padding: 0.48rem 0.55rem !important;
+  border-bottom: 1px solid var(--tf-faint) !important;
+  vertical-align: middle;
+}
+
+.tf-gpcr-table thead th {
+  border-bottom: 1px solid var(--tf-line) !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tf-muted);
+  white-space: nowrap;
+}
+
+.tf-gpcr-table tr.is-ours-main td {
+  font-weight: 600;
+  background: var(--tf-faint);
+}
+
+.tf-gpcr-table tr.is-group-hdr td {
+  padding: 0.62rem 0.55rem 0.28rem !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--tf-muted);
+  border-bottom: 1px solid var(--tf-line) !important;
+  text-align: left !important;
+}
+
+.tf-gpcr-table tr.is-sub td:first-child {
+  padding-left: 1.35rem !important;
+  font-weight: 400;
+}
+
+.tf-gpcr-table tr.is-sub.is-best td {
+  font-weight: 600;
+}
+
+.tf-sub-note {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--tf-muted);
+}
+
+.tf-gpcr-table tr.is-astra-child td:first-child {
+  padding-left: 1.25rem !important;
+  box-shadow: inset 3px 0 0 rgba(230, 126, 34, 0.42);
+}
+
+.tf-gpcr-table tr.is-ours-main td:first-child {
+  box-shadow: inset 3px 0 0 var(--tf-accent);
+}
+
+.tf-bar-cell {
+  text-align: left !important;
+  min-width: 225px;
+}
+
+.tf-inline-metric {
+  display: grid;
+  grid-template-columns: 138px 6.6em;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .tf-bar-cell {
+    min-width: 155px;
+  }
+  .tf-inline-metric {
+    grid-template-columns: 76px 6.2em;
+    gap: 7px;
+  }
+}
+
+.tf-mini-track {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  background: var(--tf-faint);
+  border-left: 1.5px solid var(--tf-muted);
+  border-radius: 0 2px 2px 0;
+  overflow: visible;
+}
+
+.tf-mini-fill {
+  height: 100%;
+  border-radius: 0 2px 2px 0;
+  transition: width 0.22s ease;
+}
+
+.tf-mini-ref {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 1.5px;
+  background: var(--tf-confornet);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.tf-gpcr-table tr.is-divider td {
+  border-top: 1px solid var(--tf-line) !important;
+}
+
+/* =========================================================================
+ * Multimer GIF-Flip + 360° Drag-to-Rotate + Experimental Overlay Stage
+ * ========================================================================= */
+.tf-mm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 0.65rem;
+}
+
+.tf-mm-states {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tf-mm-arrow {
+  color: var(--tf-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1;
+  padding-bottom: 5px;
+  user-select: none;
+}
+
+.tf-state-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 5px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--tf-muted);
+  font: 500 0.88rem/1.3 inherit;
+  cursor: pointer;
+}
+
+.tf-state-tab:hover {
+  color: var(--tf-ink);
+}
+
+.tf-state-tab.is-active {
+  color: var(--tf-ink);
+  font-weight: 600;
+  border-bottom-color: currentColor;
+}
+
+.tf-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.tf-mm-modes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.83rem;
+}
+
+.tf-pill-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  background: transparent;
+  color: var(--tf-muted);
+  border: 1px solid var(--tf-line);
+  border-radius: 999px;
+  font: 500 0.8rem/1.3 inherit;
+  cursor: pointer;
+}
+
+.tf-pill-toggle:hover {
+  color: var(--tf-ink);
+  border-color: var(--tf-input-border);
+}
+
+.tf-pill-toggle.is-on {
+  color: var(--tf-theme);
+  border-color: var(--tf-theme);
+  background: var(--tf-theme-wash);
+}
+
+.tf-mm-stage {
+  position: relative;
+  user-select: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.tf-mm-stage:active {
+  cursor: grabbing;
+}
+
+.tf-mm-single {
+  position: relative;
+  max-width: 470px;
+  margin: 0 auto;
+}
+
+.tf-mm-single img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.tf-mm-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.tf-mm-readout {
+  text-align: center;
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tf-mm-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .tf-mm-grid3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tf-mm-col {
+  text-align: center;
+}
+
+.tf-mm-col-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tf-mm-col-sub {
+  font-size: 0.78rem;
+  color: var(--tf-muted);
+  margin-bottom: 4px;
+}
+
+.tf-mm-col img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.tf-mm-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--tf-muted);
+}
+
+.tf-mm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+}
+
+.tf-mm-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tf-mm-swatch i {
+  width: 11px;
+  height: 7px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.tf-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* =========================================================================
+ * Right-Hand TOC ("On this page") — Crisp Vertical Rail, Zero Padding Jitter
+ * ========================================================================= */
+#toc-sidebar[data-toggle="toc"] {
+  top: 5.5rem;
+  padding-top: 0.25rem;
+  padding-left: 0;
+}
+
+#toc-sidebar[data-toggle="toc"]::before {
+  content: "On this page";
+  display: block;
+  padding-left: 15px;
+  margin-bottom: 0.5rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--tf-muted);
+}
+
+#toc-sidebar[data-toggle="toc"] > .nav {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--tf-line);
+}
+
+#toc-sidebar[data-toggle="toc"] .nav > li {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+#toc-sidebar[data-toggle="toc"] > .nav > li > a.nav-link {
+  display: block;
+  padding: 4px 0 4px 13px !important;
+  margin-left: -1px;
+  border-left: 2px solid transparent !important;
+  font-size: 0.8rem !important;
+  font-weight: 400 !important;
+  line-height: 1.38;
+  color: var(--tf-muted) !important;
+  text-decoration: none !important;
+  text-wrap: pretty;
+}
+
+#toc-sidebar[data-toggle="toc"] .nav .nav {
+  display: flex !important;
+  flex-direction: column;
+  margin: 0;
+  padding: 1px 0 4px 0;
+  list-style: none;
+}
+
+#toc-sidebar[data-toggle="toc"] .nav .nav > li > a.nav-link {
+  display: block;
+  padding: 3px 0 3px 26px !important;
+  margin-left: -1px;
+  border-left: 2px solid transparent !important;
+  font-size: 0.76rem !important;
+  font-weight: 400 !important;
+  line-height: 1.36;
+  color: var(--tf-muted) !important;
+  text-decoration: none !important;
+  text-wrap: pretty;
+}
+
+#toc-sidebar[data-toggle="toc"] .nav > li > a.nav-link:hover,
+#toc-sidebar[data-toggle="toc"] .nav .nav > li > a.nav-link:hover {
+  color: var(--tf-ink) !important;
+  border-left-color: var(--tf-input-border) !important;
+  background: transparent !important;
+}
+
+#toc-sidebar[data-toggle="toc"] .nav > li > a.nav-link.active,
+#toc-sidebar[data-toggle="toc"] .nav .nav > li > a.nav-link.active {
+  color: var(--tf-theme) !important;
+  font-weight: 600 !important;
+  border-left-color: var(--tf-theme) !important;
+  background: transparent !important;
+}
+
+/* =========================================================================
+ * Endnotes / Footnotes — Compact Muted Typography (Distinct from Body Prose)
+ * ========================================================================= */
+.post .footnotes {
+  margin-top: 3rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--tf-line);
+  font-size: 0.81rem;
+  line-height: 1.52;
+  color: var(--tf-muted);
+}
+
+.post .footnotes > hr {
+  display: none;
+}
+
+.post .footnotes::before {
+  content: "Notes";
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--tf-muted);
+}
+
+.post .footnotes ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.post .footnotes li {
+  margin-bottom: 0.36rem;
+  padding-left: 0.15rem;
+}
+
+.post .footnotes li:last-child {
+  margin-bottom: 0;
+}
+
+.post .footnotes li p {
+  margin: 0 !important;
+  font-size: 0.81rem !important;
+  line-height: 1.52 !important;
+  color: var(--tf-muted) !important;
+}
+
+.post .footnotes a.reversefootnote {
+  color: var(--tf-theme);
+  text-decoration: none;
+  font-size: 0.78rem;
+  margin-left: 3px;
+}

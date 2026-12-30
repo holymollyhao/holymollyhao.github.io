@@ -93,8 +93,8 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: al-folio # blog_name will be displayed in your blog page
-blog_description: a simple whitespace theme for academics
+blog_name: Blogs # blog_name will be displayed in your blog page
+blog_description: Research essays and interactive notes on AI for structural biology and scientific foundation models.
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
@@ -165,6 +165,7 @@ kramdown:
 # Includes & excludes
 include: ["_pages", "_scripts"]
 exclude:
+  - _debug/
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md

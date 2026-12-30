@@ -1,0 +1,61 @@
+{% assign posts_to_show = site.posts %}
+{% if include.limit %}
+  {% assign posts_limit = include.limit %}
+{% else %}
+  {% assign posts_limit = posts_to_show | size %}
+{% endif %}
+
+{% if posts_to_show and posts_to_show.size > 0 %}
+  <ol class="blogs-list">
+    {% for post in posts_to_show limit: posts_limit %}
+      {% assign read_time = post.content | strip_html | number_of_words | divided_by: 180.0 | round %}
+      {% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
+      <li class="blogs-list-item" data-tags="{{ post.tags | join: ',' | downcase }}">
+        <div class="blogs-item-meta">
+          {% if post.categories and post.categories.size > 0 %}
+            <abbr class="blogs-badge">{{ post.categories | first | capitalize }}</abbr>
+          {% else %}
+            <abbr class="blogs-badge">Blog</abbr>
+          {% endif %}
+          <span class="blogs-date">{{ post.date | date: '%b %-d, %Y' }}</span>
+          <span class="blogs-dot">&middot;</span>
+          <span class="blogs-readtime">{{ read_time }} min read</span>
+          {% if include.show_tags and post.tags and post.tags.size > 0 %}
+            <span class="blogs-dot">&middot;</span>
+            <span class="blogs-tags">
+              {% for tag in post.tags %}
+                <span class="blogs-tag">#{{ tag }}</span>
+              {% endfor %}
+            </span>
+          {% endif %}
+        </div>
+
+        <div class="blogs-item-title">
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </div>
+
+        {% if post.subtitle %}
+          <div class="blogs-item-subtitle">{{ post.subtitle }}</div>
+        {% elsif post.description %}
+          <div class="blogs-item-subtitle">{{ post.description }}</div>
+        {% endif %}
+
+        <div class="blogs-item-links">
+          <a href="{{ post.url | relative_url }}" class="blogs-action-primary">
+            <i class="fa-solid fa-book-open"></i>Read Post
+          </a>
+          {% if post.links %}
+            {% for link in post.links %}
+              <span class="link-separator">|</span>
+              <a href="{{ link.url }}" class="blogs-action-link" target="_blank" rel="noopener">
+                {% if link.icon %}<i class="{{ link.icon }}"></i>{% endif %}{{ link.label }}
+              </a>
+            {% endfor %}
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+{% else %}
+  <p style="color: var(--global-text-color-light); margin-bottom: 0;">No blog posts yet.</p>
+{% endif %}

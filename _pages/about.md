@@ -19,9 +19,9 @@ announcements:
   limit: 5 # leave blank to include all the news in the `_news` folder
 
 latest_posts:
-  enabled: false
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+  enabled: true
+  scrollable: false
+  limit: 3
 ---
 I’m Taewon Kim, a Ph.D. candidate at KAIST AI advised by
 [Prof. Sungsoo Ahn](https://sites.google.com/view/sungsooahn0215/home). My

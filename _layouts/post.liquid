@@ -1,0 +1,66 @@
+---
+layout: default
+---
+{% assign year = page.date | date: '%Y' %}
+{% assign tags = page.tags | join: '' %}
+{% assign categories = page.categories | join: '' %}
+{% assign read_time = content | strip_html | number_of_words | divided_by: 180.0 | round %}
+{% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
+
+{% if page._styles %}
+  <style type="text/css">
+    {{ page._styles }}
+  </style>
+{% endif %}
+
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.subtitle %}
+      <p class="tf-post-deck">{{ page.subtitle }}</p>
+    {% endif %}
+    <p class="post-meta">
+      Created on {{ page.date | date: '%B %-d, %Y' }}
+      {%- if page.author %} &nbsp;·&nbsp; {{ page.author }}{% endif -%}
+      &nbsp;·&nbsp; <span id="tf-post-readtime">{{ read_time }} min read</span>
+    </p>
+    <p class="post-tags">
+      <a href="{{ '/blog/' | relative_url }}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
+      {% if tags != '' %}
+        &nbsp; &middot; &nbsp;
+        {% for tag in page.tags %}
+          <span class="tf-tag-chip"><i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</span>
+          {% unless forloop.last %}&nbsp;{% endunless %}
+        {% endfor %}
+      {% endif %}
+      {% if categories != '' %}
+        &nbsp; &middot; &nbsp;
+        {% for category in page.categories %}
+          <span class="tf-tag-chip"><i class="fa-solid fa-tag fa-sm"></i> {{ category }}</span>
+          {% unless forloop.last %}&nbsp;{% endunless %}
+        {% endfor %}
+      {% endif %}
+    </p>
+    {% if page.links %}
+      <div class="tf-hero-links">
+        {% for link in page.links %}
+          {% unless forloop.first %}<span class="tf-hero-sep">|</span>{% endunless %}
+          <a href="{{ link.url }}" class="tf-link-pill" target="_blank" rel="noopener">
+            {% if link.icon %}<i class="{{ link.icon }}"></i>{% endif %}
+            <span>{{ link.label }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </header>
+
+  <article class="post-content">
+    <div id="markdown-content">
+      {{ content }}
+    </div>
+  </article>
+
+  {% if site.giscus and page.giscus_comments %}
+    {% include giscus.liquid %}
+  {% endif %}
+</div>

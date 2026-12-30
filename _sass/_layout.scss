@@ -256,6 +256,213 @@ body.sticky-bottom-footer {
 // Uses jekyll-scholar for BibTeX parsing and Bootstrap cards for display
 
 /*****************************************************************************
+* Blogs (Homepage Section & /blog/ Index Page)
+*****************************************************************************/
+
+.blogs-home-wrap {
+  background-color: var(--global-publications-bg);
+  padding: 1.5rem 0;
+  margin-top: var(--global-section-gap);
+  border-radius: 8px;
+}
+
+.blogs-home-section {
+  padding: 0 2rem;
+}
+
+.blogs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.9rem;
+
+  h2 {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .blogs-view-all {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--global-theme-color);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.blogs-page {
+  margin-top: 0.5rem;
+
+  .blogs-surface {
+    background-color: var(--global-publications-bg);
+    padding: 1.6rem 2rem;
+    border-radius: 8px;
+  }
+}
+
+.blogs-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.blogs-filter-pill {
+  padding: 0.25rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--global-divider-color);
+  background-color: transparent;
+  color: var(--global-text-color-light);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    color: var(--global-text-color);
+    border-color: var(--global-theme-color);
+  }
+
+  &.is-active {
+    background-color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+    color: #ffffff;
+  }
+}
+
+ol.blogs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  .blogs-list-item {
+    margin-bottom: 1.3rem;
+    padding-bottom: 1.3rem;
+    border-bottom: 2.5px dashed var(--global-divider-color);
+
+    &:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  .blogs-item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.88rem;
+    color: var(--global-text-color-light);
+  }
+
+  .blogs-badge {
+    display: inline-block;
+    background-color: var(--global-theme-color);
+    color: #ffffff !important;
+    padding: 0.12rem 0.48rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .blogs-date,
+  .blogs-readtime,
+  .blogs-dot {
+    color: var(--global-text-color-light);
+  }
+
+  .blogs-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .blogs-tag {
+    color: var(--global-text-color-light);
+    font-size: 0.83rem;
+  }
+
+  .blogs-item-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.32;
+    margin-bottom: 0.32rem;
+
+    a {
+      color: var(--global-text-color);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--global-theme-color);
+        text-decoration: none;
+      }
+    }
+  }
+
+  .blogs-item-subtitle {
+    font-size: 0.96rem;
+    line-height: 1.54;
+    color: var(--global-text-color-light);
+    margin-bottom: 0.55rem;
+  }
+
+  .blogs-item-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.93rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      text-decoration: none;
+    }
+
+    .blogs-action-primary {
+      color: var(--global-theme-color);
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .blogs-action-link {
+      color: var(--global-text-color);
+
+      &:hover {
+        color: var(--global-theme-color);
+        text-decoration: none;
+      }
+    }
+
+    .link-separator {
+      color: var(--global-text-color-light);
+      margin: 0 0.12rem;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .blogs-home-section,
+  .blogs-page .blogs-surface {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+}
+
+/*****************************************************************************
 * Projects
 *****************************************************************************/
 
