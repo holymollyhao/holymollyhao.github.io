@@ -879,6 +879,10 @@ html[data-theme="dark"] .tf-render-surface {
   color: var(--tf-muted);
 }
 
+#toc-sidebar[data-toggle="toc"] > .nav + .nav {
+  display: none !important;
+}
+
 #toc-sidebar[data-toggle="toc"] > .nav {
   display: flex;
   flex-direction: column;
