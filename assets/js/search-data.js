@@ -16,6 +16,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/#publications";
           },
+        },{id: "nav-blogs",
+          title: "Blogs",
+          description: "Research essays and interactive notes on AI for structural biology and scientific foundation models.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
         },{id: "nav-cv",
           title: "CV",
           description: "",
@@ -23,7 +30,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/assets/pdf/cv.pdf";
           },
-        },{id: "news-sicl-has-been-accepted-at-wacv-26",
+        },{id: "post-steering-frozen-co-folding-models-with-language",
+        
+          title: "Steering Frozen Co-folding Models with Language",
+        
+        description: "TalkFold connects frontier language models to pretrained structure predictors through their distogram heads, letting biological knowledge guide 3D conformation without retraining.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/talkfold/";
+          
+        },
+      },{id: "news-sicl-has-been-accepted-at-wacv-26",
           title: 'SICL has been accepted at WACV 26’',
           description: "",
           section: "News",},{id: "news-meld-has-been-accepted-at-iclr-26",
@@ -55,6 +73,12 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "news-i-ll-be-presenting-triprorep-at-neurips-2026-in-sydney-stop-by-poster-s1811-on-tuesday-december-8-5-8-p-m-aedt-icc-sydney-halls-1-4",
           title: 'I’ll be presenting TriProRep at NeurIPS 2026 in Sydney! Stop by poster S1811...',
+          description: "",
+          section: "News",},{id: "news-soupfold-has-been-accepted-at-iclr-2027",
+          title: 'SoupFold has been accepted at ICLR 2027.',
+          description: "",
+          section: "News",},{id: "news-new-preprint-talkfold-steering-pretrained-co-folding-models-with-frontier-language-models-with-code-and-blog-post",
+          title: 'New preprint: TalkFold: Steering Pretrained Co-folding Models with Frontier Language Models, with code...',
           description: "",
           section: "News",},{
         id: 'social-github',
