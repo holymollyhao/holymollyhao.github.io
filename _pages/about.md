@@ -31,6 +31,10 @@ to build foundation models that turn complex biological data into usable
 scientific insight. Technically, my recent focuses are 3D protein representation
 learning and genomic large language models.
 
+During my undergraduate years, I was fortunate to be advised by
+[Prof. Sung-Ju Lee](https://sites.google.com/site/wewantsj/) and
+[Prof. Eunho Yang](https://scholar.google.com/citations?user=UWO1mloAAAAJ&hl=ko&oi=ao).
+
 <div class="bio-links">
   <a href="https://www.linkedin.com/in/taewon-kim-3b2ab31ba/" class="bio-link">
     <i class="fa-brands fa-linkedin"></i>
